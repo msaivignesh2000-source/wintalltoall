@@ -1,0 +1,20 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python3 -c \"from docx import Document; doc = Document\\('/Users/saivignesh/Desktop/WintallToAll/docs/The_Shade_We_Forgot_Final_Build_Script.docx'\\); [print\\(p.text\\) for p in doc.paragraphs]\")",
+      "Bash(unzip -p '/Users/saivignesh/Desktop/WintallToAll/docs/The_Shade_We_Forgot_Final_Build_Script.docx' word/document.xml)",
+      "Bash(unzip -p '/Users/saivignesh/Desktop/WintallToAll/docs/Fonts.docx' word/document.xml)",
+      "Bash(npx create-next-app@latest . --typescript --tailwind --app --no-src-dir --no-eslint --import-alias \"@/*\" --yes)",
+      "Bash(npx create-next-app@latest . --typescript --tailwind --app --no-src-dir --no-eslint --import-alias \"@/*\" --yes --skip-validation)",
+      "Bash(npx create-next-app@latest wintalltoall-temp --typescript --tailwind --app --no-src-dir --no-eslint --import-alias \"@/*\" --yes)",
+      "Bash(mv wintalltoall-temp/* .)",
+      "Bash(mv wintalltoall-temp/.* .)",
+      "Bash(npm install *)",
+      "Bash(npm run *)",
+      "Bash(curl -s http://localhost:3000)",
+      "Bash(curl -s http://localhost:3000/api/commitments)",
+      "Bash(curl -s -X POST http://localhost:3000/api/commitments -H 'Content-Type: application/json' -d '{\"type\":\"plant_trees\",\"tree_count\":5,\"timeline\":\"Dec 2025\"}')",
+      "Bash(curl -s -X POST http://localhost:3000/api/commitments -H 'Content-Type: application/json' -d '{\"type\":\"care\"}')"
+    ]
+  }
+}
