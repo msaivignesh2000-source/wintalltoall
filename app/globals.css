@@ -1,25 +1,37 @@
 @import "tailwindcss";
 
 @theme inline {
-  --color-cream: #EDE8D4;
-  --color-cream-dark: #E4DEC8;
-  --color-sage: #DCE8D4;
-  --color-sage-light: #E6EFDF;
-  --color-brand: #2A4A5E;
   --font-sans: 'Manrope', 'DM Sans', 'Helvetica Neue', Helvetica, sans-serif;
 }
 
-html {
-  scroll-behavior: smooth;
-}
+html { scroll-behavior: smooth; }
 
 body {
   font-family: 'Manrope', 'DM Sans', 'Helvetica Neue', Helvetica, sans-serif;
-  color: #2c2c2c;
-  background-color: #EDE8D4;
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
-::selection {
-  background: #b6c8a0;
+::selection { background: #b8e4c8; color: #1a2e1a; }
+
+@keyframes leafFloat {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  40%       { transform: translateY(-7px) rotate(5deg); }
+  70%       { transform: translateY(-3px) rotate(-3deg); }
+}
+
+@keyframes floatBlob {
+  0%, 100% { transform: translate(0px, 0px) scale(1); }
+  30%       { transform: translate(14px, -20px) scale(1.05); }
+  65%       { transform: translate(-10px, 14px) scale(0.96); }
+}
+
+@keyframes softPulse {
+  0%, 100% { filter: drop-shadow(0 0 4px rgba(40, 130, 70, 0.18)); }
+  50%       { filter: drop-shadow(0 0 14px rgba(40, 130, 70, 0.42)); }
+}
+
+@keyframes breathe {
+  0%, 100% { opacity: 0.5; transform: scale(1); }
+  50%       { opacity: 0.9; transform: scale(1.02); }
 }

@@ -24,27 +24,33 @@ export default function CopyShareButton() {
   const handleCopy = async () => {
     try {
       await navigator.clipboard.writeText(SHARE_TEXT);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
     } catch {
-      // fallback for older browsers
       const el = document.createElement('textarea');
       el.value = SHARE_TEXT;
       document.body.appendChild(el);
       el.select();
       document.execCommand('copy');
       document.body.removeChild(el);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
     }
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2200);
   };
 
   return (
     <button
       onClick={handleCopy}
-      className="border-2 border-[#2A4A5E] text-[#2A4A5E] px-8 py-3 rounded-full tracking-widest text-sm uppercase font-semibold hover:bg-[#2A4A5E] hover:text-white transition-colors"
+      className="px-10 py-4 rounded-2xl font-bold tracking-widest text-sm uppercase cursor-pointer transition-all hover:opacity-90"
+      style={{
+        background: copied
+          ? 'linear-gradient(135deg, #3A9060, #2A7848)'
+          : 'linear-gradient(135deg, #62C882, #3A9060)',
+        color: '#FFFFFF',
+        boxShadow: copied
+          ? '0 4px 20px rgba(42,120,72,0.35)'
+          : '0 4px 20px rgba(58,144,96,0.3)',
+      }}
     >
-      {copied ? 'Copied.' : '[ COPY & SHARE MESSAGE ]'}
+      {copied ? '✓ Copied to clipboard!' : 'Copy & Share Message'}
     </button>
   );
 }
